@@ -15,7 +15,8 @@ AMyActor::AMyActor()
 void AMyActor::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	//MySimpleDeligate.	
+	MyBPDelegate.Broadcast(10.0f);
 }
 
 // Called every frame

@@ -6,6 +6,9 @@
 #include "GameFramework/Actor.h"
 #include "MyActor.generated.h"
 
+DECLARE_DELEGATE(FSimpleDelegate);
+//DECLARE_DYNAMIC_DELEGATE_OneParam(FMyBPDelegate, float, Value);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMyBPDelegate, float, Value);
 
 USTRUCT(BlueprintType)
 struct FHPStruct { 
@@ -49,5 +52,8 @@ public:
 	float MSBuff(float multiply);
 	UFUNCTION(BlueprintCallable)
 	float Buff(int buff, int debuff);
+	FSimpleDelegate MySimpleDeligate;
 
+	UPROPERTY(BlueprintAssignable)
+	FMyBPDelegate MyBPDelegate;
 };
