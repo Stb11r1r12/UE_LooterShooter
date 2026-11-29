@@ -4,11 +4,15 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "LooterShooter.h"
 #include "MyActor.generated.h"
 
 DECLARE_DELEGATE(FSimpleDelegate);
 //DECLARE_DYNAMIC_DELEGATE_OneParam(FMyBPDelegate, float, Value);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMyBPDelegate, float, Value);
+
+
+
 
 USTRUCT(BlueprintType)
 struct FHPStruct { 
@@ -21,7 +25,7 @@ struct FHPStruct {
 	float currentHP;
 };
 UCLASS()
-class LOOTERSHOOTER_API AMyActor : public AActor
+class LOOTERSHOOTER_API AMyActor : public AActor, public IInteractableInterface
 {
 	GENERATED_BODY()
 private:
@@ -56,4 +60,8 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FMyBPDelegate MyBPDelegate;
+
+	virtual void InteractWith() override {
+		GEngine->AddOnScreenDebugMessage(0, 2.0f, FColor::Red, TEXT("Interact With Interface"));
+	}
 };

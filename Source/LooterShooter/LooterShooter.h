@@ -3,6 +3,23 @@
 #pragma once
 
 #include "CoreMinimal.h"
-
+#include "LooterShooter.generated.h"
 /** Main log category used across the project */
 DECLARE_LOG_CATEGORY_EXTERN(LogLooterShooter, Log, All);
+
+UINTERFACE(BlueprintType)
+class LOOTERSHOOTER_API UInteractableInterface :public UInterface 
+{
+	GENERATED_BODY()
+};
+
+class LOOTERSHOOTER_API IInteractableInterface {
+	GENERATED_BODY()
+public:
+	UFUNCTION()
+	virtual void InteractWith() = 0;
+
+	//UFUNCTION(BlueprintCallable)
+	//virtual void InteractReaction() = 0;
+
+};
