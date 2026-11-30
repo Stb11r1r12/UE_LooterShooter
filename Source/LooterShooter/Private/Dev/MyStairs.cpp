@@ -8,24 +8,52 @@ AMyStairs::AMyStairs()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-	int32 ltotalSteps = NumberOfTurns * StepsPerTurn;
-	float ltotalStairsheight = ltotalSteps * HeightBetweenStep;
 	USceneComponent* StairsRoot = CreateDefaultSubobject<USceneComponent>(TEXT("StairsRoot"));
 	SetRootComponent(StairsRoot);
-	for (int32 i = 0; i < ltotalSteps;++i) {
-		FString lName = FString::Printf(TEXT("Step %d"), i);
-		UStaticMeshComponent* lstep = CreateDefaultSubobject<UStaticMeshComponent>(*lName);
-		//lstep->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
-		lstep->SetupAttachment(RootComponent);
-		//lsteps.Append(lstep);
-		lsteps.Add(lstep);
-	}
+	OnConstruction(this->GetActorTransform());
 	//UStaticMeshComponent* lstep = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Step"));
 	//lstep = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Step %d"));
 	//lstep->SetStaticMesh(StepMesh);
 	//lstep->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
 }
 
+void AMyStairs::OnConstruction(const FTransform& Transform) 
+{
+	Super::OnConstruction(Transform);
+	int32 ltotalSteps = NumberOfTurns * StepsPerTurn;
+	float ltotalStairsheight = ltotalSteps * HeightBetweenStep;
+	float lAngleStep = 360.0f / StepsPerTurn;
+	for (int32 i = 0; i < ltotalSteps;++i) {
+		FString lName = FString::Printf(TEXT("Step %d"), i);
+		UStaticMeshComponent* lstep = NewObject<UStaticMeshComponent>(this, *lName);
+		lstep->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
+		 //lstep->SetupAttachment(RootComponent);
+		float lAngle = FMath::DegreesToRadians(lAngleStep * i);
+
+		float lX = FMath::Cos(lAngle) * Radius;
+		float lY = FMath::Sin(lAngle) * Radius;
+		float lZ = i * HeightBetweenStep;
+
+		FVector lStepLocation;
+
+		if (bIsClockwise)
+		{
+			lStepLocation = { lX, lY, lZ };
+		}
+		else
+		{
+			lStepLocation = { lY, lX, lZ };
+		}
+
+		lstep->AddRelativeLocation(lStepLocation);
+
+		FRotator lStepRotation = { 0.0f, i * lAngleStep, 0.0f };
+		lstep->AddRelativeRotation(lStepRotation);
+		lstep->RegisterComponent();
+		//lsteps.Append(lstep);
+		lsteps.Add(lstep);
+	}
+}
 // Called when the game starts or when spawned
 void AMyStairs::BeginPlay()
 {
