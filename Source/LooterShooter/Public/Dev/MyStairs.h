@@ -5,6 +5,7 @@
 #include <vector>
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "MyStairs.generated.h"
 
 UCLASS()
@@ -16,7 +17,13 @@ private:
 
 protected:
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
-	float HeightBetweenStep = 100.0f;
+	float StepHeight = 100.0f; //высота
+
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
+	float StepLength = 100.0f; //длина
+
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
+	float StepWidth = 100.0f; // ширина
 
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
 	float Radius = 500.0f;
@@ -26,21 +33,15 @@ protected:
 
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
 	int32 StepsPerTurn = 5;
-	//UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	//UStaticMeshComponent* lstep;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	//std::vector<UStaticMeshComponent> lsteps;
-	TArray<UStaticMeshComponent*> lsteps;
-
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
-	UStaticMesh* StepMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stairs")
+	UInstancedStaticMeshComponent* Steps;
 
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Stairs")
 	bool bIsClockwise = true;
 
-
-
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Cilindr")
+	UStaticMeshComponent* cilindr;
 
 	virtual void BeginPlay() override;
 
