@@ -7,6 +7,7 @@
 #include <Components/BoxComponent.h>
 #include "MyPlatformTrigger.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnTriggerActivated, bool, bIsActivated);
 
 UCLASS()
 class LOOTERSHOOTER_API AMyPlatformTrigger : public AActor
@@ -18,10 +19,28 @@ public:
 	AMyPlatformTrigger();
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UBoxComponent* BoxCollision;
-	UFUNCTION(BlueprintImplementableEvent)
+
+	//UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	//UPROPERTY(Replicated) // счёт на тике
+	UPROPERTY(ReplicatedUsing = OnRep_IsActivated)
+	bool bIsActivated = false;
+
+	TArray<APawn*> OverlapPawns;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnTriggerActivated OnTrigerActivated;
+
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	UFUNCTION()
 	void OnTriggerOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
-	//UFUNCTION(BlueprintImplementableEvent)
-	//void OnTriggerOverlapEnd();
+	UFUNCTION()
+	void OnTriggerOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+
+	void SetIsActivated(bool bIsActivated_In);
+
+	UFUNCTION()
+	void OnRep_IsActivated(bool bIsActivated_prev);
 
 protected:
 	// Called when the game starts or when spawned

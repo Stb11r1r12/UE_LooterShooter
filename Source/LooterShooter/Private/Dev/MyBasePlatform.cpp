@@ -17,8 +17,13 @@ AMyBasePlatform::AMyBasePlatform()
 void AMyBasePlatform::BeginPlay()
 {
 	Super::BeginPlay();
+	if (!IsValid(PlatoformTriger))
+		return;
+	PlatoformTriger->OnTrigerActivated.AddDynamic(this,&AMyBasePlatform::OnPlatformTriggerActivated);
 	
 }
 
-
+void AMyBasePlatform::OnPlatformTriggerActivated(bool bIsActivated_In)
+{
+}
 
