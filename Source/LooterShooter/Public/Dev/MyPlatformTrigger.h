@@ -22,7 +22,7 @@ public:
 
 	//UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	//UPROPERTY(Replicated) // счёт на тике
-	UPROPERTY(ReplicatedUsing = OnRep_IsActivated)
+	//UPROPERTY(ReplicatedUsing = OnRep_IsActivated)
 	bool bIsActivated = false;
 
 	TArray<APawn*> OverlapPawns;
@@ -41,6 +41,13 @@ public:
 
 	UFUNCTION()
 	void OnRep_IsActivated(bool bIsActivated_prev);
+
+	//RPC
+	UFUNCTION(NetMulticast, Reliable, WithValidation)
+	void Multicast_SetIsActivated(bool bIsActivated_In);
+
+	UFUNCTION(Server, Reliable)
+	void Server_SetIsActivated(bool bIsActivated_In);
 
 protected:
 	// Called when the game starts or when spawned
