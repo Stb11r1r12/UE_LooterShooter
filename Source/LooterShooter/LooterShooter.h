@@ -7,6 +7,11 @@
 /** Main log category used across the project */
 DECLARE_LOG_CATEGORY_EXTERN(LogLooterShooter, Log, All);
 
+//                    Health Delegates
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeathSignature);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHealthChangedSignature, float, CurrentHealth, float, DeltaHealth);
+
+
 UINTERFACE(BlueprintType)
 class LOOTERSHOOTER_API UInteractableInterface :public UInterface 
 {
