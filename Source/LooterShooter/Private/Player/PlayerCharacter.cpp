@@ -2,7 +2,7 @@
 
 #include "EnhancedInputComponent.h"
 #include "Player/PlayerCharacter.h"
-
+DEFINE_LOG_CATEGORY(PlayerCharacterLog);
 APlayerCharacter::APlayerCharacter()
 {
 	//Super::ABaseCharacter();
@@ -74,5 +74,14 @@ void APlayerCharacter::Look(const FInputActionValue& Value)
 		// add yaw and pitch input to controller
 		AddControllerYawInput(LookAxisVector.X);
 		AddControllerPitchInput(LookAxisVector.Y);
+	}
+}
+
+void APlayerCharacter::OnDeath()
+{
+	Super::OnDeath();
+	APlayerController* lPlayerController = Cast<APlayerController>(GetController());
+	if (lPlayerController) {
+		DisableInput(lPlayerController);
 	}
 }

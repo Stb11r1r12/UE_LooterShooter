@@ -26,43 +26,28 @@ ABaseCharacter::ABaseCharacter()
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 
+	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("Health Component"));
+
 }
 
 void ABaseCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	HealthComponent->OnDeath.AddDynamic(this, &ABaseCharacter::OnDeath);
+	HealthComponent->OnHealthChanged.AddDynamic(this, &ABaseCharacter::HealthChanged);
 }
 
+void ABaseCharacter::OnDeath()
+{
+	GetCharacterMovement()->DisableMovement();
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	GetMesh()->SetSimulatePhysics(true);
+	//Destroy();
+}
 
-
-//void ALooterShooterCharacter::DoMove(float Right, float Forward)
-//{
-//	if (GetController() != nullptr)
-//	{
-//		// find out which way is forward
-//		const FRotator Rotation = GetController()->GetControlRotation();
-//		const FRotator YawRotation(0, Rotation.Yaw, 0);
-//
-//		// get forward vector
-//		const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
-//
-//		// get right vector 
-//		const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
-//
-//		// add movement 
-//		AddMovementInput(ForwardDirection, Forward);
-//		AddMovementInput(RightDirection, Right);
-//	}
-//}
-
-//void ALooterShooterCharacter::DoLook(float Yaw, float Pitch)
-//{
-//	if (GetController() != nullptr)
-//	{
-//		// add yaw and pitch input to controller
-//		AddControllerYawInput(Yaw);
-//		AddControllerPitchInput(Pitch);
-//	}
-//}
+void ABaseCharacter::HealthChanged(float CurrentHealth, float UpdatedHealth)
+{
+	UE_LOG(LogBaseCharacter, Warning, TEXT("BaseCharacter' health changed from %f to %f"), CurrentHealth, UpdatedHealth);
+}

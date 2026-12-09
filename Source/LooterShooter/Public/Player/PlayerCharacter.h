@@ -10,6 +10,7 @@
 #include <Camera/CameraComponent.h>
 #include "PlayerCharacter.generated.h"
 
+DECLARE_LOG_CATEGORY_EXTERN(PlayerCharacterLog, All, All);
 /**
  * 
  */
@@ -48,4 +49,7 @@ public:
 
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
+
+	//UFUNCTION()
+	void OnDeath() override;
 };
