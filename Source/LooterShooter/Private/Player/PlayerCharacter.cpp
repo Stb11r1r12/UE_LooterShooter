@@ -1,7 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "EnhancedInputComponent.h"
 #include "Player/PlayerCharacter.h"
+#include "EnhancedInputComponent.h"
+
 DEFINE_LOG_CATEGORY(PlayerCharacterLog);
 APlayerCharacter::APlayerCharacter()
 {
