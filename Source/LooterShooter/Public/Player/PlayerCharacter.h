@@ -38,8 +38,18 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* MoveAction;
+
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* LookAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* FireAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* ZoomAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* ReloadAction;
 
 public:
 
@@ -52,4 +62,6 @@ public:
 
 	//UFUNCTION()
 	void OnDeath() override;
+
+	void Zoom(bool bIsZooming);
 };

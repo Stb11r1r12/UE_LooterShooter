@@ -37,6 +37,19 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 		// Looking
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Look);
+
+		// Fire
+		//EnhancedInputComponent->BindAction(FireAction, ETriggerEvent::Started, this, &APlayerCharacter::OnStartFire);
+		//EnhancedInputComponent->BindAction(FireAction, ETriggerEvent::Completed, this, &APlayerCharacter::OnCompleteFire);
+
+		//Zoom
+		EnhancedInputComponent->BindAction(ZoomAction, ETriggerEvent::Started, this, &APlayerCharacter::Zoom, true);
+		EnhancedInputComponent->BindAction(ZoomAction, ETriggerEvent::Completed, this, &APlayerCharacter::Zoom, false);
+
+		//Reload
+		//EnhancedInputComponent->BindAction(ReloadAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Reload);
+
+
 	}
 	else
 	{
@@ -84,5 +97,19 @@ void APlayerCharacter::OnDeath()
 	APlayerController* lPlayerController = Cast<APlayerController>(GetController());
 	if (lPlayerController) {
 		DisableInput(lPlayerController);
+	}
+}
+
+void APlayerCharacter::Zoom(bool bIsZooming)
+{
+	if (bIsZooming) 
+	{
+		bUseControllerRotationYaw = true;
+		FollowCamera->FieldOfView = 60.0f;
+	}
+	else
+	{
+		bUseControllerRotationYaw = false;
+		FollowCamera->FieldOfView = 90.0f;
 	}
 }
