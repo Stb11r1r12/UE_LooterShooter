@@ -16,6 +16,16 @@ APlayerCharacter::APlayerCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+
+
+	//static ConstructorHelpers::FObjectFinder<UAnimMontage> MontageAsset(
+	//	TEXT("Content/LooterShooter/Animation/ToSit_ToStand.uasset")
+	//);
+
+	//if (MontageAsset.Succeeded())
+	//{
+	//	MontageToPlay = MontageAsset.Object;
+	//}
 }
 
 void APlayerCharacter::BeginPlay()
@@ -31,6 +41,9 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 		// Jumping
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+
+		// Sitting
+		EnhancedInputComponent->BindAction(SitAction, ETriggerEvent::Started, this, &APlayerCharacter::Sit);
 
 		// Moving
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Move);
@@ -111,5 +124,26 @@ void APlayerCharacter::Zoom(bool bIsZooming)
 	{
 		bUseControllerRotationYaw = false;
 		FollowCamera->FieldOfView = 90.0f;
+	}
+}
+
+void APlayerCharacter::Sit()
+{
+	USkeletalMeshComponent* InSkeletalMeshComponent = GetMesh();
+
+	FVector lActualScale = InSkeletalMeshComponent->GetRelativeScale3D();
+	//lActualScale.Set()
+	UAnimInstance* AnimInstance = InSkeletalMeshComponent->GetAnimInstance();
+	if (IsSitting)
+	{
+		float lDuration = MontageToPlay->GetPlayLength();
+		AnimInstance->Montage_Play(MontageToPlay, -1.0f, EMontagePlayReturnType::MontageLength, lDuration);
+		//InSkeletalMeshComponent->SetRelative
+		//UE_LOG(LogBaseCharacter, Warning, TEXT("Montage duration: %f"), Duration);
+	}
+	else
+	{
+		AnimInstance->Montage_Play(MontageToPlay, 1.0f);
+		
 	}
 }

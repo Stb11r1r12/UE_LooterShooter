@@ -31,6 +31,12 @@ private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
 
+	UPROPERTY()
+	bool IsSitting = true;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UAnimMontage* MontageToPlay;
+
 protected:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
@@ -51,6 +57,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* ReloadAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* SitAction;
+
 public:
 
 	virtual void BeginPlay() override;
@@ -64,4 +73,5 @@ public:
 	void OnDeath() override;
 
 	void Zoom(bool bIsZooming);
+	void Sit();
 };
