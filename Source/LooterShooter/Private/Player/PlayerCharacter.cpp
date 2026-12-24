@@ -2,6 +2,8 @@
 
 #include "Player/PlayerCharacter.h"
 #include "EnhancedInputComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 DEFINE_LOG_CATEGORY(PlayerCharacterLog);
 APlayerCharacter::APlayerCharacter()
@@ -127,23 +129,55 @@ void APlayerCharacter::Zoom(bool bIsZooming)
 	}
 }
 
+// Sit scale 0.6
 void APlayerCharacter::Sit()
 {
+	float lSitScale = 0.6f;
+	FVector lVectorScale = { 1.0f, 1.0f, lSitScale };
 	USkeletalMeshComponent* InSkeletalMeshComponent = GetMesh();
 
 	FVector lActualScale = InSkeletalMeshComponent->GetRelativeScale3D();
-	//lActualScale.Set()
 	UAnimInstance* AnimInstance = InSkeletalMeshComponent->GetAnimInstance();
+
+	UCapsuleComponent* Capsule = GetCapsuleComponent();
+	float OldHalfHeight = Capsule->GetUnscaledCapsuleHalfHeight();
+	float NewHalfHeight;
+	FVector lNewScale;
 	if (IsSitting)
 	{
 		float lDuration = MontageToPlay->GetPlayLength();
 		AnimInstance->Montage_Play(MontageToPlay, -1.0f, EMontagePlayReturnType::MontageLength, lDuration);
-		//InSkeletalMeshComponent->SetRelative
-		//UE_LOG(LogBaseCharacter, Warning, TEXT("Montage duration: %f"), Duration);
+
+		lNewScale = lActualScale / lVectorScale;
+
+		NewHalfHeight = OldHalfHeight / lSitScale;
+		
+		//IsSitting = false;
 	}
 	else
 	{
 		AnimInstance->Montage_Play(MontageToPlay, 1.0f);
+
+		lNewScale = lActualScale * lVectorScale;
 		
+
+		NewHalfHeight = OldHalfHeight * lSitScale;
+		
+
+		//IsSitting = true;
+	}
+	//const UObject* WorldContextObject, ETraceTypeQuery TraceChannel, bool bTraceComplex, const TArray<AActor*>& ActorsToIgnore, EDrawDebugTrace::Type DrawDebugType, FHitResult& OutHit, bool bIgnoreSelf, FLinearColor TraceColor = FLinearColor::Red, FLinearColor TraceHitColor = FLinearColor::Green, float DrawTime = 5.0f);
+	//InSkeletalMeshComponent->GetRelativeLocation() * 
+	float Delta = OldHalfHeight - NewHalfHeight;
+	FVector DeltaVector = { 0.0f, 0.0f, FMath::Abs( 2* NewHalfHeight) };
+	FHitResult OutHit;
+	if (!UKismetSystemLibrary::LineTraceSingle(GetWorld(), InSkeletalMeshComponent->GetComponentLocation(),
+		InSkeletalMeshComponent->GetComponentLocation() + DeltaVector,
+		ETraceTypeQuery::TraceTypeQuery1, false, TArray<AActor*>(),	EDrawDebugTrace::ForDuration, OutHit, true)) {
+		InSkeletalMeshComponent->SetRelativeScale3D(lNewScale);
+		Capsule->SetCapsuleHalfHeight(NewHalfHeight);
+		Capsule->AddRelativeLocation({ 0.0f, 0.0f,-Delta });
+		InSkeletalMeshComponent->AddRelativeLocation({ 0.0f, 0.0f,Delta });
+		IsSitting = !IsSitting;
 	}
 }

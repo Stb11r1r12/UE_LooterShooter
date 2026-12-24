@@ -32,7 +32,7 @@ private:
 	UCameraComponent* FollowCamera;
 
 	UPROPERTY()
-	bool IsSitting = true;
+	bool IsSitting = false;
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UAnimMontage* MontageToPlay;
