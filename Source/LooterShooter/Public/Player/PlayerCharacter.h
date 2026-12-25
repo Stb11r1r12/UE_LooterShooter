@@ -34,6 +34,9 @@ private:
 	UPROPERTY()
 	bool IsSitting = false;
 
+	UPROPERTY()
+	bool IsLying = false;
+
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UAnimMontage* MontageToPlay;
 
@@ -60,6 +63,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* SitAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* LieAction;
+
 public:
 
 	virtual void BeginPlay() override;
@@ -74,4 +80,5 @@ public:
 
 	void Zoom(bool bIsZooming);
 	void Sit();
+	void Lie();
 };
