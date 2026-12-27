@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Components/HealthComponent.h"
+#include "Components/WeaponComponent.h"
 #include "BaseCharacter.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(LogBaseCharacter, Log, All);
@@ -16,6 +17,9 @@ class LOOTERSHOOTER_API ABaseCharacter : public ACharacter
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UHealthComponent* HealthComponent;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UWeaponComponent* WeaponComponent;
 
 public:
 
