@@ -10,7 +10,13 @@ UCLASS()
 class LOOTERSHOOTER_API ABaseWeapon : public AActor
 {
 	GENERATED_BODY()
-	
+public:
+
+protected:
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon")
+	USkeletalMeshComponent* WeaponMesh;
+
 public:	
 
 	ABaseWeapon();
@@ -29,7 +35,7 @@ protected:
 
 	virtual void BeginPlay() override;
 
-public:	
+private:	
 
 
 };

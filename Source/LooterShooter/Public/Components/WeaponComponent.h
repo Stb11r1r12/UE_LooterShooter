@@ -5,9 +5,14 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 //#include "Weapons/BaseWeapon.h"
+//#include <Player/BaseCharacter.h>
 #include "WeaponComponent.generated.h"
 
+
+DECLARE_LOG_CATEGORY_EXTERN(LogWeaponComponent, All, All);
+
 class ABaseWeapon;
+//class ABaseCharacter;
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class LOOTERSHOOTER_API UWeaponComponent : public UActorComponent
@@ -20,7 +25,13 @@ public:
 
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	TArray<ABaseWeapon*> WeaponClasses;
+	TArray<TSubclassOf<ABaseWeapon>> WeaponClasses;
+
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	AActor* Owner;
+
+	UPROPERTY(EditDefaultsOnly)
+	FName WeaponSocketName = "WeaponSocket";
 
 public:	
 
@@ -42,7 +53,14 @@ protected:
 
 	virtual void BeginPlay() override;
 
+	UFUNCTION()
+	void AttachWeaponToSocket(ABaseWeapon* lSpawnedWeapon);
+
 private:	
+
+	UFUNCTION()
+	void SpawnWeapon();
+
 
 		
 };
