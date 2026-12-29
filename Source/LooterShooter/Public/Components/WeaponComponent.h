@@ -27,11 +27,17 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	TArray<TSubclassOf<ABaseWeapon>> WeaponClasses;
 
+	UPROPERTY(BlueprintReadOnly)
+	//TArray<TSubclassOf<ABaseWeapon>> Weapons;
+	TArray<ABaseWeapon*> Weapons;
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	AActor* Owner;
 
 	UPROPERTY(EditDefaultsOnly)
 	FName WeaponSocketName = "WeaponSocket";
+
+	UPROPERTY(VisibleAnywhere)
+	int32 CurrentWeaponIndex = 0;
 
 public:	
 
@@ -49,12 +55,15 @@ public:
 	UFUNCTION()
 	void NextWeapon();
 
+	UFUNCTION()
+	void EquipWeapon(int32 WeaponIndex);
+
 protected:
 
 	virtual void BeginPlay() override;
 
 	UFUNCTION()
-	void AttachWeaponToSocket(ABaseWeapon* lSpawnedWeapon);
+	void AttachWeaponToSocket(ABaseWeapon* lSpawnedWeapon, bool bEquipTo);
 
 private:	
 

@@ -25,11 +25,19 @@ void UWeaponComponent::BeginPlay()
 		return;
 	}
 
+	Weapons.Empty();
+	CurrentWeapon = nullptr;
+
 	SpawnWeapon();
+
+	if (Weapons.IsEmpty())
+		return;
+	EquipWeapon(CurrentWeaponIndex);
+
 
 }
 
-void UWeaponComponent::AttachWeaponToSocket(ABaseWeapon* lSpawnedWeapon)
+void UWeaponComponent::AttachWeaponToSocket(ABaseWeapon* lSpawnedWeapon, bool bEquipTo)
 {
 	if (!lSpawnedWeapon)
 		return;
@@ -42,7 +50,38 @@ void UWeaponComponent::AttachWeaponToSocket(ABaseWeapon* lSpawnedWeapon)
 			return;
 
 		FAttachmentTransformRules lAttachemntRules(EAttachmentRule::SnapToTarget, true);
-		lSpawnedWeapon->AttachToComponent(lCharacterMesh, lAttachemntRules, WeaponSocketName);
+
+		EWeaponType lWeaponType = lSpawnedWeapon->GetWeaponType();
+		if (!bEquipTo)
+		{
+			switch (lWeaponType) {
+			case EWeaponType::None:
+				UE_LOG(LogWeaponComponent, Warning, TEXT(" EWeaponType=None"));
+				break;
+			case EWeaponType::Pistol:
+				WeaponSocketName = "SMGSocket";
+				break;
+			case EWeaponType::Rifle:
+				WeaponSocketName = "RifleSocket";
+				break;
+			case EWeaponType::GrenadeLauncher:
+				WeaponSocketName = "GrenadeSocket";
+				break;
+			case EWeaponType::Knife:
+				WeaponSocketName = "KnifeSocket";
+				break;
+				//case EWeaponType::CurrentWeapon:
+				//	WeaponSocketName = "WeaponSocket";
+				//	break;
+			default:
+				break;
+			}
+
+			lSpawnedWeapon->AttachToComponent(lCharacterMesh, lAttachemntRules, WeaponSocketName);
+		}
+		else
+			lSpawnedWeapon->AttachToComponent(lCharacterMesh, lAttachemntRules, "WeaponSocket");
+
 		//lSpawnedWeapon->AttachToComponent(lCharacterMesh, FAttachmentTransformRules::KeepRelativeTransform, WeaponSocketName);
 	}
 		
@@ -62,7 +101,8 @@ void UWeaponComponent::SpawnWeapon()
 			continue;
 
 		lSpawnedWeapon->SetOwner(Owner);
-		AttachWeaponToSocket(lSpawnedWeapon);
+		AttachWeaponToSocket(lSpawnedWeapon, false);
+		Weapons.Add(lSpawnedWeapon);
 	}
 }
 
@@ -92,6 +132,27 @@ void UWeaponComponent::Reload()
 
 void UWeaponComponent::NextWeapon()
 {
+}
+
+void UWeaponComponent::EquipWeapon(int32 WeaponIndex)
+{
+	if (Weapons.IsEmpty() || !Weapons.IsValidIndex(WeaponIndex))
+		return;
+
+	ABaseWeapon* lNewWeapon = Weapons[WeaponIndex];
+	if (!lNewWeapon)
+		return;
+
+	if(IsValid(CurrentWeapon) && CurrentWeapon != lNewWeapon)
+	{
+		CurrentWeapon->StopFire();
+		AttachWeaponToSocket(CurrentWeapon, false);
+	}
+	//lNewWeapon->SetWeaponType()
+	CurrentWeapon = lNewWeapon;
+	//lNewWeapon->SetWeaponType(EWeaponType::CurrentWeapon);
+	AttachWeaponToSocket(CurrentWeapon, true);
+	CurrentWeaponIndex = WeaponIndex;
 }
 
 

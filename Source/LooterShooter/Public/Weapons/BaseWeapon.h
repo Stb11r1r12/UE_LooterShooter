@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "LooterShooter.h"
 #include "BaseWeapon.generated.h"
 
 UCLASS()
@@ -17,6 +18,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon")
 	USkeletalMeshComponent* WeaponMesh;
 
+	UPROPERTY(BlueprintReadOnly, EditDefaultsOnly)
+	EWeaponType WeaponType;
+
 public:	
 
 	ABaseWeapon();
@@ -29,6 +33,16 @@ public:
 
 	UFUNCTION()
 	void Reload();
+
+	UFUNCTION()
+	EWeaponType GetWeaponType() {
+		return WeaponType;
+	}
+
+	UFUNCTION()
+	void SetWeaponType(EWeaponType newWeaponType) {
+		WeaponType = newWeaponType;
+	}
 
 
 protected:

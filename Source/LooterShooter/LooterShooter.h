@@ -11,6 +11,16 @@ DECLARE_LOG_CATEGORY_EXTERN(LogLooterShooter, Log, All);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeathSignature);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHealthChangedSignature, float, CurrentHealth, float, DeltaHealth);
 
+UENUM(BlueprintType)
+enum class EWeaponType : uint8
+{
+	None,
+	Pistol,
+	Rifle,
+	GrenadeLauncher,
+	Knife
+	//CurrentWeapon
+};
 
 UINTERFACE(BlueprintType)
 class LOOTERSHOOTER_API UInteractableInterface :public UInterface 
