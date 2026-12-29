@@ -132,6 +132,11 @@ void UWeaponComponent::Reload()
 
 void UWeaponComponent::NextWeapon()
 {
+	if (Weapons.IsEmpty())
+		return;
+
+	CurrentWeaponIndex = (CurrentWeaponIndex + 1) % Weapons.Num();
+	EquipWeapon(CurrentWeaponIndex);
 }
 
 void UWeaponComponent::EquipWeapon(int32 WeaponIndex)
